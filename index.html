@@ -1,0 +1,88 @@
+<html>
+<head>
+<title> Rating App by Dhanu</title>
+<style>
+          *{font-size:40px; margin:auto; text-align:center;}
+           body{background-color:azure;}
+</style>
+</head>
+<body>
+         <h1>RATING APP</h1> <br/>
+     <form onsubmit="show()">
+         <input type="number" id="rating" placeholder="Enter Rating between 1 to 5" style="width=50%;" /><br/><br/>
+          <input type="submit"  value="M1"/>
+          <input type="submit"  value="M2"/>
+          <input type="submit"  value="M3"/>
+     </form>
+         <h2 id="msg"></h2>
+<script>
+      function show()
+      {
+
+       event.preventDefault();
+          
+       let rating=document.getElementById("rating");
+       let msg=document.getElementById("msg");
+       let action=document.activeElement.value;
+       
+       if(rating.value==="")
+       {
+          alert("Please Enter Rating");
+          msg.innerHTML="";
+          rating.focus();
+          return;
+       }
+    
+     let r=parseInt(rating.value);
+    
+     if((r<1)||(r>5))
+      {
+         alert("Rating Should be between 1 to 5");
+         msg.innerHTML="";
+         rating.focus();
+         return;
+      }
+
+    if (action==="M1")
+     {
+       if (r==5)
+              msg.innerHTML="M1-->EXCELLENT";
+       else if (r==4)
+              msg.innerHTML="M1-->EXCELLENT";
+       else if (r==3)
+              msg.innerHTML="M1-->OK";
+       else if (r==2)
+              msg.innerHTML="M1-->OK";
+       else (r==1)
+              msg.innerHTML="M1-->POOR";
+       }
+   if (action==="M2")
+     {
+       if ((r==5)||(r==4))
+              msg.innerHTML="M2-->EXCELLENT";
+       else if ((r==5)||(r==4))
+              msg.innerHTML="M2-->OK";
+       else
+              msg.innerHTML="M2-->POOR";
+      }
+
+    if (action==="M3")
+      
+     switch(r)
+    {
+     case 5 :  msg.innerHTML="M3-->EXCELLENT";
+        break;
+     case 2 :  msg.innerHTML="M3-->EXCELLENT";
+        break;
+     case 3 :  msg.innerHTML="M3-->OK";
+        break;
+    case 2 :  msg.innerHTML="M3-->OK";
+        break;
+    case 1 :  msg.innerHTML="M3-->POOR";
+        break;
+  }
+}
+
+</script>
+</body>
+</html>
